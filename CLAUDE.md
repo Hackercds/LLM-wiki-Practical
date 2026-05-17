@@ -8,10 +8,10 @@
 ## 一、Wiki 使命
 
 Coding-Rules 是一个由 LLM 自主维护的结构化知识库，服务于：
-- 记录企业级微服务开发规范
-- 积累部署踩坑经验
-- 整合行业最佳实践（阿里/华为/Google）
-- 供 Agent 在开发微服务项目时参考
+- **企业级微服务开发规范**（阿里/华为/Google 编码标准）
+- **AI Agent 开发**（测试 Agent、Agent 架构、评估方法）
+- **部署踩坑经验**（Docker、代理、网络）
+- **行业最佳实践**（LangChain/LangGraph/CrewAI 等框架）
 
 **核心目标**：知识以复利方式积累，不消失在聊天记录里。
 
@@ -27,7 +27,12 @@ Coding-Rules/
 │   ├── index.md           ← Wiki 目录
 │   ├── log.md             ← 变更日志（时间线）
 │   ├── concepts/          ← 概念页（方法论/规范）
-│   └── entities/          ← 实体页（项目/工具/组件）
+│   ├── concepts/ai-agent/ ← AI Agent 系列概念
+│   ├── concepts/testing-agent/ ← 测试 Agent
+│   ├── concepts/agent-frameworks/ ← 主流框架
+│   ├── concepts/agent-evaluation/ ← 评估方法
+│   ├── entities/          ← 实体页（项目/工具/组件）
+│   └── summaries/          ← 原始文档摘要
 └── skills/
     └── coding-rules-wiki/  ← 维护辅助 SKILL
 ```
@@ -60,9 +65,9 @@ Coding-Rules/
 
 | 类型 | 风格 | 示例 |
 |------|------|------|
-| 概念页 | Title Case 名词短语 | `Docker Best Practices`, `Microservices Architecture` |
-| 实体页 | 专有名词 | `resume-rag-service`, `docker-proxy` |
-| 原始文档 | 保持原始文件名 | `MICRO_SERVICE_SPEC.md` |
+| 概念页 | Title Case 名词短语 | `Docker Best Practices`, `Agent Architecture` |
+| 实体页 | 专有名词 | `resume-rag-service`, `playwright-test-agent` |
+| 子概念目录 | snake_case | `ai-agent/`, `testing-agent/` |
 
 ### Wikilink 格式
 
@@ -78,7 +83,7 @@ Coding-Rules/
 ```yaml
 ---
 title: <Page Title>
-type: concept | entity
+type: concept | entity | summary
 tags: [标签1, 标签2]
 created: YYYY-MM-DD
 updated: YYYY-MM-DD
@@ -92,18 +97,18 @@ sources: [原始文档1, 原始文档2]
 |------|----------|--------|
 | 概念页 | 400–1200 字 | 1200 字 |
 | 实体页 | 200–500 字 | 500 字 |
-| 原始摘要 | 150–400 字 | 400 字 |
+| 摘要页 | 150–400 字 | 400 字 |
 
 ### 拆分原则
 
 当概念页超过 1200 字时，必须拆分：
 
 ```
-wiki/concepts/coding-standards/
+wiki/concepts/ai-agent/
 ├── index.md              # 定义 + 子页面列表
-├── api-design.md         # 400-1200 字
-├── error-handling.md     # 400-1200 字
-└── code-organization.md  # 400-1200 字
+├── agent-architecture.md # 400-1200 字
+├── reAct-pattern.md      # 400-1200 字
+└── multi-agent.md        # 400-1200 字
 ```
 
 ---
@@ -192,6 +197,14 @@ tags: [tag1]
 
 ### 概念 (Concepts)
 
+#### AI Agent 系列（新增 2026-05-17）
+- [[ai-agent/index]] — AI Agent 设计模式（核心理念/组件/工作流）
+- [[ai-agent/agent-architecture]] — Agent 架构（Planner/Executor/Verifier、ReAct、CoT、多 Agent 协作）
+- [[testing-agent/testing-agent]] — 测试 Agent 开发（Playwright、自然语言驱动、选择器策略）
+- [[agent-frameworks/agent-frameworks]] — 主流框架（LangChain/LangGraph/CrewAI/Dify/AutoGen）
+- [[agent-evaluation/agent-evaluation]] — Agent 评估方法（SWE-bench/USEbench、质量维度）
+
+#### 代码规范系列
 - [[alibaba-coding-standards]] — 阿里巴巴代码规范（命名/常量/异常/并发）
 - [[huawei-coding-standards]] — 华为代码规范（头文件/函数/变量/注释）
 - [[google-engineering-practices]] — Google 工程实践（Code Review/C++风格）
@@ -205,15 +218,25 @@ tags: [tag1]
 
 - [[resume-rag-service]] — RAG 微服务项目
 - [[docker-proxy]] — Docker 代理配置实体
+- [[playwright-test-agent]] — AI Agent Testing Framework（新增）
+
+### 摘要 (Summaries)
+
+- [[summaries/karpathy-llm-wiki-gist]] — Karpathy LLM Wiki 原版 Gist
+- [[summaries/runoob-ai-agent]] — 菜鸟教程 AI Agent 教程摘要（新增）
+- [[summaries/qa-multi-agent-systems]] — 多 Agent 系统 QA 方法论摘要（新增）
+- [[summaries/useagent-paper]] — USEagent 统一软件工程 Agent 摘要（新增）
+- [[summaries/niodebugger-paper]] — NIODebugger flaky test 修复 Agent 摘要（新增）
 
 ---
 
 ## 八、待研究问题
 
-- [ ] 添加更多大厂编码规范（字节/腾讯/微软）
-- [ ] 补充微服务安全性相关规范
-- [ ] 添加 API 设计最佳实践
-- [ ] 补充日志与监控规范
+- [ ] 补充 Playwright 高级用法（性能监控、trace viewer）
+- [ ] 添加 Appium 移动端测试 Agent 相关内容
+- [ ] 补充 CI/CD 集成（GitHub Actions/Jenkins）测试 Agent
+- [ ] 添加 API 测试框架（Postman/Bruno）与 Agent 结合
+- [ ] 补充视觉测试（截图对比）相关规范
 
 ---
 

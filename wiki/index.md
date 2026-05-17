@@ -2,7 +2,7 @@
 
 > 本 Wiki 由 LLM 自主维护，持续编译 Code Rules 知识库。
 > 基于 Andrej Karpathy 的 LLM Wiki 理念构建。
-> 最后更新：2026-05-16
+> 最后更新：2026-05-17
 
 ---
 
@@ -28,17 +28,20 @@ Coding-Rules/
 
 ## 二、核心概念
 
-### 2.1 多层架构设计
+### 2.1 微服务架构设计
 微服务采用 DDD 分层：`handler → service → repository → model`，单向依赖，禁止横向循环。
 
-### 2.2 配置中心化
+### 2.2 AI Agent 设计模式
+Agent = LLM（大脑）+ Planning（规划）+ Tool Use（执行）+ Memory（记忆）。核心三阶段：Planner → Executor → Verifier。
+
+### 2.3 测试 Agent 开发
+自然语言驱动 UI 自动化测试。动态选择器解析、智能重试、软失败处理。
+
+### 2.4 主流 Agent 框架
+LangChain / LangGraph / CrewAI / Dify / AutoGen — 各有适用场景。
+
+### 2.5 配置中心化
 所有配置通过 `config.yaml` 注入，禁止硬编码。敏感信息通过环境变量。
-
-### 2.3 Docker 可靠构建
-Python 多行代码必须抽取为独立脚本，禁止写在 `RUN python -c` 中。依赖分层策略是缓存优化的关键。
-
-### 2.4 代理与网络
-Docker 代理配置走 `daemon.json`，DNS 永远用 `1.1.1.1`，禁止用 `8.8.8.8`。
 
 ---
 
@@ -46,6 +49,14 @@ Docker 代理配置走 `daemon.json`，DNS 永远用 `1.1.1.1`，禁止用 `8.8.
 
 ### 概念 (Concepts)
 
+#### AI Agent 系列
+- [[ai-agent/index]] — AI Agent 设计模式（核心入口）
+- [[ai-agent/agent-architecture]] — Agent 架构（Planner/Executor/Verifier、ReAct、CoT）
+- [[testing-agent/testing-agent]] — 测试 Agent 开发（Playwright、自然语言驱动）
+- [[agent-frameworks/agent-frameworks]] — 主流框架（LangChain/LangGraph/CrewAI/Dify）
+- [[agent-evaluation/agent-evaluation]] — Agent 评估方法（SWE-bench、USEbench、质量维度）
+
+#### 代码规范系列
 - [[alibaba-coding-standards]] — 阿里巴巴代码规范（命名/常量/异常/并发）
 - [[huawei-coding-standards]] — 华为代码规范（头文件/函数/变量/注释）
 - [[google-engineering-practices]] — Google 工程实践（Code Review/C++风格）
@@ -59,10 +70,15 @@ Docker 代理配置走 `daemon.json`，DNS 永远用 `1.1.1.1`，禁止用 `8.8.
 
 - [[resume-rag-service]] — RAG 微服务项目
 - [[docker-proxy]] — Docker 代理配置实体
+- [[playwright-test-agent]] — AI Agent Testing Framework
 
 ### 摘要 (Summaries)
 
 - [[summaries/karpathy-llm-wiki-gist]] — Karpathy LLM Wiki 原版 Gist（2026-04-04）
+- [[summaries/runoob-ai-agent]] — 菜鸟教程 AI Agent 教程（2026-05-17）
+- [[summaries/qa-multi-agent-systems]] — 多 Agent 系统 QA 方法论（2026-05-17）
+- [[summaries/useagent-paper]] — USEagent 统一软件工程 Agent（2026-05-17）
+- [[summaries/niodebugger-paper]] — NIODebugger flaky test 修复 Agent（2026-05-17）
 
 ---
 
@@ -70,9 +86,11 @@ Docker 代理配置走 `daemon.json`，DNS 永远用 `1.1.1.1`，禁止用 `8.8.
 
 | 文档 | 说明 |
 |------|------|
-| `raw/MICRO_SERVICE_SPEC.md` | 微服务规范主体（含 DDD 分层、配置、日志、API 设计） |
-| `raw/DEPLOY_TROUBLESHOOTING.md` | 部署踩坑记录（Dockerfile、依赖分层、代理、镜像） |
-| `raw/docker-proxy-notes.md` | Docker 代理配置笔记（DNS、daemon.json、buildkit） |
+| `wiki/concepts/ai-agent/index.md` | AI Agent 核心概念入口 |
+| `wiki/concepts/testing-agent/testing-agent.md` | 测试 Agent 开发详解 |
+| `wiki/concepts/agent-frameworks/agent-frameworks.md` | 主流框架对比 |
+| `wiki/concepts/agent-evaluation/agent-evaluation.md` | Agent 评估方法 |
+| `raw/MICRO_SERVICE_SPEC.md` | 微服务规范主体 |
 
 ---
 
@@ -81,12 +99,12 @@ Docker 代理配置走 `daemon.json`，DNS 永远用 `1.1.1.1`，禁止用 `8.8.
 向 LLM 提问时，推荐使用以下模式：
 
 ```
-我正在开发一个 Python 微服务，需要：
-1. 设计 DDD 分层目录结构
-2. 配置 Docker 多阶段构建
-3. 处理代理网络问题
+我正在开发一个 AI 测试 Agent，需要：
+1. 设计 Planner/Executor/Verifier 架构
+2. 集成 Playwright 实现浏览器自动化
+3. 评估 Agent 能力（使用 SWE-bench）
 
-请基于 ~/data/Coding-Rules/ 的规范给出建议。
+请基于 ~/data/LLM-wiki-Practical/ 的规范给出建议。
 ```
 
 LLM 会：

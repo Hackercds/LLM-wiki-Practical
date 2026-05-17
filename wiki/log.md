@@ -2,6 +2,38 @@
 
 记录 Wiki 的变更历史，按时间倒序排列。
 
+## [2026-05-17] ingest | 纳入 AI Agent 与测试开发知识
+
+### 背景
+
+用户要求基于 LLM-wiki-Practical 思想，从 arXiv/Semantic Scholar 搜集 AI Agent 测试相关论文，结合菜鸟教程 AI Agent 教程（runoob.com），升级 Wiki 为支持**企业级测试能力 AI-Agent 开发**的知识库。
+
+### 新增概念页（5 个）
+
+- `wiki/concepts/ai-agent/index.md` — AI Agent 设计模式（核心公式：Agent = LLM + Planning + Tool Use + Memory）
+- `wiki/concepts/ai-agent/agent-architecture.md` — Agent 架构详解（Planner/Executor/Verifier、ReAct/CoT、多 Agent 协作）
+- `wiki/concepts/testing-agent/testing-agent.md` — 测试 Agent 开发（Playwright 自然语言驱动、选择器策略、失败处理）
+- `wiki/concepts/agent-frameworks/agent-frameworks.md` — 主流框架对比（LangChain/LangGraph/CrewAI/Dify/AutoGen）
+- `wiki/concepts/agent-evaluation/agent-evaluation.md` — Agent 评估方法（SWE-bench/USEbench、质量维度）
+
+### 新增摘要页（4 个）
+
+- `wiki/summaries/runoob-ai-agent.md` — 菜鸟教程 AI Agent 教程核心内容
+- `wiki/summaries/qa-multi-agent-systems.md` — Shamim & Singhal 多 Agent QA 方法论（2024）
+- `wiki/summaries/useagent-paper.md` — USEagent 统一软件工程 Agent 论文（2025, 引用 13）
+- `wiki/summaries/niodebugger-paper.md` — NIODebugger flaky test 修复 Agent（ICSE 2025）
+
+### 新增实体页（1 个）
+
+- `wiki/entities/playwright-test-agent.md` — AI Agent Testing Framework 项目
+
+### 参考资料
+
+- Semantic Scholar: 多 Agent 系统 QA（引用 4）、USEagent（引用 13）、NIODebugger（引用 6）
+- 菜鸟教程 AI Agent 教程: https://www.runoob.com/ai-agent/ai-agent-tutorial.html
+
+---
+
 ## [2026-05-16] init | 初始化 LLM Wiki
 
 - 创建三层架构：raw/ → wiki/ → schema
