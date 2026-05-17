@@ -50,9 +50,12 @@ LangChain / LangGraph / CrewAI / Dify / AutoGen — 各有适用场景。
 ### 概念 (Concepts)
 
 #### AI Agent 系列
-- [[ai-agent/index]] — AI Agent 设计模式（核心入口）
-- [[ai-agent/agent-architecture]] — Agent 架构（Planner/Executor/Verifier、ReAct、CoT）
+|- [[ai-agent/index]] — AI Agent 设计模式（核心入口）
+|- [[ai-agent/agent-architecture]] — Agent 架构（Planner/Executor/Verifier、ReAct、CoT）
+|- [[ai-agent/reAct-pattern]] — ReAct 模式（推理+行动循环）
+|- [[ai-agent/chain-of-thought]] — Chain of Thought（逐步推理）
 - [[testing-agent/testing-agent]] — 测试 Agent 开发（Playwright、自然语言驱动）
+- [[testing-agent/enterprise-testing-agent]] — 企业级测试 Agent（API/移动端/CI-CD）
 - [[agent-frameworks/agent-frameworks]] — 主流框架（LangChain/LangGraph/CrewAI/Dify）
 - [[agent-evaluation/agent-evaluation]] — Agent 评估方法（SWE-bench、USEbench、质量维度）
 
@@ -76,6 +79,7 @@ LangChain / LangGraph / CrewAI / Dify / AutoGen — 各有适用场景。
 
 - [[summaries/karpathy-llm-wiki-gist]] — Karpathy LLM Wiki 原版 Gist（2026-04-04）
 - [[summaries/runoob-ai-agent]] — 菜鸟教程 AI Agent 教程（2026-05-17）
+- [[summaries/arxiv-testing-agents]] — arXiv 测试 Agent 论文摘要（2026-05-17）
 - [[summaries/qa-multi-agent-systems]] — 多 Agent 系统 QA 方法论（2026-05-17）
 - [[summaries/useagent-paper]] — USEagent 统一软件工程 Agent（2026-05-17）
 - [[summaries/niodebugger-paper]] — NIODebugger flaky test 修复 Agent（2026-05-17）

@@ -2,6 +2,39 @@
 
 记录 Wiki 的变更历史，按时间倒序排列。
 
+## [2026-05-17] ingest | 补充 arXiv 测试 Agent 论文 + 企业级测试 Agent 概念页
+
+### 新增摘要页（1 个）
+
+- `wiki/summaries/arxiv-testing-agents.md` — arXiv 测试 Agent 论文速查（10 篇核心论文）
+
+### 新增概念页（1 个）
+
+- `wiki/concepts/enterprise-testing-agent.md` — 企业级测试 Agent 开发（API 测试/Appium 移动端/CI-CD 集成/测试数据管理/多 Agent 协作架构）
+
+### 变更说明
+
+- index.md 新增 arxiv-testing-agents 和 enterprise-testing-agent 链接
+- 本次更新完成企业级测试能力 AI-Agent 开发知识体系构建
+
+---
+
+## [2026-05-17] ingest | 补充 ReAct 与 Chain of Thought 概念页
+
+### 新增概念页（2 个）
+
+- `wiki/concepts/ai-agent/reAct-pattern.md` — ReAct 模式（Reasoning + Acting，边推理边执行）
+- `wiki/concepts/ai-agent/chain-of-thought.md` — Chain of Thought（逐步推理，提升 LLM 推理能力）
+
+### 新增原因
+
+agent-architecture.md 中提到了 ReAct 和 CoT，但这两个概念值得独立成页：
+- ReAct 是测试 Agent 执行器的核心推理模式
+- CoT 是 Planner 生成计划的常用技术
+- 两者都是 AI Agent 开发的基础概念
+
+---
+
 ## [2026-05-17] ingest | 纳入 AI Agent 与测试开发知识
 
 ### 背景
